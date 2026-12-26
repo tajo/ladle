@@ -4,6 +4,7 @@ import { transformWithOxc } from "vite";
 import { VFile } from "vfile";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
+import rehypeSlug from "rehype-slug";
 import rehypeAddClasses from "rehype-class-names";
 import { createFormatAwareProcessors } from "@mdx-js/mdx/internal-create-format-aware-processors";
 import mdxToStories from "./mdx-to-stories.js";
@@ -52,14 +53,18 @@ function mdxPlugin(opts) {
     providerImportSource: "@ladle/react",
     jsx: true,
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [[rehypeAddClasses, { "*": "ladle-markdown" }]],
+    rehypePlugins: [rehypeSlug, [rehypeAddClasses, { "*": "ladle-markdown" }]],
   });
 
   const markdownProcessor = createFormatAwareProcessors({
     format: "md",
     providerImportSource: "@ladle/react",
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeRaw, [rehypeAddClasses, { "*": "ladle-markdown" }]],
+    rehypePlugins: [
+      rehypeRaw,
+      rehypeSlug,
+      [rehypeAddClasses, { "*": "ladle-markdown" }],
+    ],
   });
 
   return {
