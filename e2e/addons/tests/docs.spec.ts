@@ -25,3 +25,10 @@ test("mdx story rendering does not throw errors in console", async ({
   await page.goto("/?story=docs--documentation");
   await expect(page.locator("h1")).toHaveText("test-page");
 });
+
+test("MDX links target headings in the current story", async ({ page }) => {
+  await page.goto("/?story=docs--documentation");
+  await page.getByRole("link", { name: "Jump to subtitle" }).click();
+  await expect(page.locator("h2:target")).toHaveText("Subtitle");
+  await expect(page.locator("h2#install")).toHaveText("Install");
+});
